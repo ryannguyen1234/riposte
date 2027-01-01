@@ -7,16 +7,16 @@ jobs:
       mysql:
         image: mysql:8.4
         env:
-          MYSQL_ROOT_PASSWORD: root_ci
+          MYSQL_ROOT_PASSWORD: ci_throwaway_root
           MYSQL_DATABASE: riposte_test
           MYSQL_USER: riposte
-          MYSQL_PASSWORD: riposte_dev
+          MYSQL_PASSWORD: ci_throwaway
         ports: ["3306:3306"]
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-retries=20
     env:
-      DATABASE_URL: mysql://riposte:riposte_dev@127.0.0.1:3306/riposte_test
-      TEST_DATABASE_URL: mysql://riposte:riposte_dev@127.0.0.1:3306/riposte_test
+      DATABASE_URL: mysql://riposte:ci_throwaway@127.0.0.1:3306/riposte_test
+      TEST_DATABASE_URL: mysql://riposte:ci_throwaway@127.0.0.1:3306/riposte_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

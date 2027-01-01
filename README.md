@@ -41,3 +41,7 @@ requires.
 
 See `docs/stage-2.md`. The extractor lives in `pipeline/`; the loader and
 scheduler in `apps/api/src/import/`.
+
+## Credits
+
+Word data licenses and credits are in `CREDITS.md`.
