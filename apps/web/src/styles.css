@@ -1,0 +1,15 @@
+/* Riposte colors: gold on periwinkle, from the chosen app icon. */
+:root {
+  --periwinkle: #7b82e6;
+  --periwinkle-deep: #4e55b8;
+  --ink: #2f3350;
+  --paper: #fbfaf7;
+  --gold: #d9a93a;
+  --gold-light: #f0cf72;
+  --muted: #555a78;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }

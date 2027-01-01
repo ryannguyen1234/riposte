@@ -1,0 +1,17 @@
+{
+  "name": "riposte",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Riposte: a phone-first vocabulary site with a daily word and games",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev:api": "npm run dev -w @riposte/api",
+    "dev:web": "npm run dev -w @riposte/web",
+    "migrate": "npm run migrate -w @riposte/api",
+    "migrate:down": "npm run migrate:down -w @riposte/api",
+    "seed": "npm run seed -w @riposte/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": { "node": ">=20" }
+}
