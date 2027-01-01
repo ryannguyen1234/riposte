@@ -10,6 +10,7 @@ const EXPECTED_TABLES = [
   'daily_words', 'etymologies', 'examples', 'flashcard_state', 'game_results',
   'import_runs', 'mastered_words', 'pronunciations', 'puzzle_attempts',
   'senses', 'sentence_attempts', 'sessions', 'sources', 'synonyms',
+  'translation_bonuses', 'translations', 'user_languages',
   'user_stats', 'users', 'word_issues', 'words',
 ];
 
@@ -32,7 +33,7 @@ async function addWord(lemma: string): Promise<number> {
 }
 
 describe('schema', () => {
-  it('creates all 22 tables', async () => {
+  it('creates all 25 tables', async () => {
     expect(await listTables(db)).toEqual(EXPECTED_TABLES);
   });
 
@@ -44,6 +45,7 @@ describe('schema', () => {
       ORDER BY TABLE_NAME`.execute(db);
     expect(rows.map((r) => r.table_name)).toEqual([
       'audio_files', 'etymologies', 'examples', 'import_runs', 'pronunciations', 'senses', 'synonyms',
+      'translations',
     ]);
   });
 });
@@ -121,6 +123,29 @@ describe('constraints', () => {
     await expect(
       db.insertInto('synonyms').values({ word_id: wordId, synonym_id: wordId, source_id: wordnet.id }).execute(),
     ).rejects.toThrow(/chk_synonym_not_self/);
+  });
+});
+
+describe('translation bonus', () => {
+  it('gives one bonus per word, language and user', async () => {
+    const wordId = await addWord('sagacious');
+    const user = await db.insertInto('users')
+      .values({ email: 'bonus@example.com', password_hash: 'x', display_name: 'Bonus' })
+      .executeTakeFirstOrThrow();
+    const userId = Number(user.insertId);
+    await db.insertInto('translation_bonuses').values({ user_id: userId, word_id: wordId, lang_code: 'es', points: 15 }).execute();
+    await db.insertInto('translation_bonuses').values({ user_id: userId, word_id: wordId, lang_code: 'fr', points: 15 }).execute();
+    await expect(
+      db.insertInto('translation_bonuses').values({ user_id: userId, word_id: wordId, lang_code: 'es', points: 15 }).execute(),
+    ).rejects.toThrow(/Duplicate entry/);
+  });
+
+  it('keeps each translation once per word and language', async () => {
+    const wordId = await addWord('laconic');
+    const wiktionary = await db.selectFrom('sources').select('id').where('name', '=', 'Wiktionary').executeTakeFirstOrThrow();
+    const row = { word_id: wordId, lang_code: 'es', lang_name: 'Spanish', text: 'lacónico', source_id: wiktionary.id };
+    await db.insertInto('translations').values(row).execute();
+    await expect(db.insertInto('translations').values(row).execute()).rejects.toThrow(/Duplicate entry/);
   });
 });
 

@@ -36,3 +36,8 @@ flagged in `word_issues`. Sources and licenses are in
 `apps/api/src/db/sources.ts` and on the site's Credits list. The word data
 shown on the site is shared under CC BY-SA 4.0, as Wiktionary's license
 requires.
+
+## Stage 2: word import
+
+See `docs/stage-2.md`. The extractor lives in `pipeline/`; the loader and
+scheduler in `apps/api/src/import/`.

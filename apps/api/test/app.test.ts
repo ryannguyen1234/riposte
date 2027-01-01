@@ -21,8 +21,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await app.close();
-  await db.destroy();
+  await app?.close();
+  await db?.destroy();
 });
 
 describe('GET /health', () => {

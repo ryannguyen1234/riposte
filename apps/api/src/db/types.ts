@@ -82,7 +82,7 @@ export interface WordIssuesTable {
   word_id: number;
   field:
     | 'definition' | 'pos' | 'etymology' | 'ipa' | 'respelling'
-    | 'syllables' | 'audio' | 'examples' | 'frequency' | 'other';
+    | 'syllables' | 'audio' | 'examples' | 'frequency' | 'translations' | 'other';
   issue: 'missing' | 'conflict' | 'suspect';
   note: string | null;
   created_at: Generated<Timestamp>;
@@ -121,6 +121,27 @@ export interface ImportRunsTable {
   finished_at: Date | null;
   words_added: Generated<number>;
   words_flagged: Generated<number>;
+}
+
+export interface TranslationsTable {
+  id: Generated<number>;
+  word_id: number;
+  lang_code: string;
+  lang_name: string;
+  text: string;
+  romanized: string | null;
+  sense_gloss: string | null;
+  source_id: number;
+}
+
+export interface UserLanguagesTable { user_id: number; lang_code: string }
+
+export interface TranslationBonusesTable {
+  user_id: number;
+  word_id: number;
+  lang_code: string;
+  points: number;
+  created_at: Generated<Timestamp>;
 }
 
 export interface UsersTable {
@@ -169,7 +190,7 @@ export interface FlashcardStateTable {
 export interface GameResultsTable {
   id: Generated<number>;
   user_id: number;
-  game: 'puzzle' | 'flashcards' | 'spelling' | 'quiz' | 'sentence' | 'challenge';
+  game: 'puzzle' | 'flashcards' | 'spelling' | 'quiz' | 'sentence' | 'challenge' | 'translation';
   word_id: number;
   correct: number;
   points: Generated<number>;
@@ -214,4 +235,7 @@ export interface Database {
   game_results: GameResultsTable;
   sentence_attempts: SentenceAttemptsTable;
   mastered_words: MasteredWordsTable;
+  translations: TranslationsTable;
+  user_languages: UserLanguagesTable;
+  translation_bonuses: TranslationBonusesTable;
 }
